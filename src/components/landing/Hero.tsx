@@ -134,7 +134,7 @@ export default function Hero() {
         
         <Link
           href="#features"
-          className="px-10 py-[1.25rem] rounded-full border border-white/8 hover:border-white/15 bg-white/3 text-[1.125rem] font-bold text-white transition-all hover:bg-white/8 hover:scale-105 active:scale-95 duration-300 flex items-center justify-center"
+          className="px-10 py-5 rounded-full border border-white/8 hover:border-white/15 bg-white/3 text-[1.125rem] font-bold text-white transition-all hover:bg-white/8 hover:scale-105 active:scale-95 duration-300 flex items-center justify-center"
         >
           See Features
         </Link>

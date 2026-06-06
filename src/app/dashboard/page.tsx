@@ -370,7 +370,7 @@ export default function DashboardPage() {
         )}
 
         {activeTab === 'projects' && (
-          <div className="space-y-8 w-full max-w-[1100px] mx-auto mt-4">
+          <div className="space-y-8 w-full max-w-275 mx-auto mt-4">
             <div>
               <h2 className="text-3xl font-black text-white tracking-tight">Saved Projects</h2>
               <p className="mt-2 text-sm text-zinc-400 font-semibold">Access, edit, and export your previously generated web structures.</p>

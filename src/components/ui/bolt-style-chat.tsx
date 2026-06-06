@@ -74,7 +74,7 @@ function ModelSelector({ selectedModel = 'gemini-2.5', onModelChange }: {
       {isOpen && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-          <div className="absolute bottom-full left-0 mb-2 z-50 min-w-[220px] bg-[#1a1a1e]/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl shadow-black/50 overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-200">
+          <div className="absolute bottom-full left-0 mb-2 z-50 min-w-55 bg-[#1a1a1e]/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl shadow-black/50 overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-200">
             <div className="p-1.5">
               <div className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#5a5a5f]">
                 Select Model
@@ -88,7 +88,7 @@ function ModelSelector({ selectedModel = 'gemini-2.5', onModelChange }: {
                     selected.id === model.id ? 'bg-white/10 text-white' : 'text-[#a0a0a5] hover:bg-white/5 hover:text-white'
                   }`}
                 >
-                  <div className="flex-shrink-0">{model.icon}</div>
+                  <div className="shrink-0">{model.icon}</div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-bold">{model.name}</span>
@@ -102,7 +102,7 @@ function ModelSelector({ selectedModel = 'gemini-2.5', onModelChange }: {
                     </div>
                     <span className="text-[11px] text-[#6a6a6f]">{model.description}</span>
                   </div>
-                  {selected.id === model.id && <Check className="size-4 text-blue-400 flex-shrink-0" />}
+                  {selected.id === model.id && <Check className="size-4 text-blue-400 shrink-0" />}
                 </button>
               ))}
             </div>
@@ -146,9 +146,9 @@ function ChatInput({ onSend, placeholder = "What do you want to build?", generat
   }
 
   return (
-    <div className="relative w-full max-w-[680px] mx-auto">
-      <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-b from-white/[0.08] to-transparent pointer-events-none" />
-      <div className="relative rounded-2xl bg-[#1e1e22] ring-1 ring-white/[0.08] shadow-[0_0_0_1px_rgba(255,255,255,0.05),0_2px_20px_rgba(0,0,0,0.4)]">
+    <div className="relative w-full max-w-170 mx-auto">
+      <div className="absolute -inset-px rounded-2xl bg-linear-to-b from-white/8 to-transparent pointer-events-none" />
+      <div className="relative rounded-2xl bg-[#1e1e22] ring-1 ring-white/8 shadow-[0_0_0_1px_rgba(255,255,255,0.05),0_2px_20px_rgba(0,0,0,0.4)]">
         <div className="relative">
           <textarea
             ref={textareaRef}
@@ -156,7 +156,7 @@ function ChatInput({ onSend, placeholder = "What do you want to build?", generat
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="w-full resize-none bg-transparent text-[15px] text-white placeholder-[#5a5a5f] px-5 pt-5 pb-3 focus:outline-none min-h-[80px] max-h-[200px]"
+            className="w-full resize-none bg-transparent text-[15px] text-white placeholder-[#5a5a5f] px-5 pt-5 pb-3 focus:outline-none min-h-20 max-h-50"
             style={{ height: '80px' }}
             disabled={generating}
           />
@@ -168,7 +168,7 @@ function ChatInput({ onSend, placeholder = "What do you want to build?", generat
               <button
                 type="button"
                 onClick={() => setShowAttachMenu(!showAttachMenu)}
-                className="flex items-center justify-center size-8 rounded-full bg-white/[0.08] hover:bg-white/[0.12] text-[#8a8a8f] hover:text-white transition-all duration-200 active:scale-95 cursor-pointer"
+                className="flex items-center justify-center size-8 rounded-full bg-white/8 hover:bg-white/12 text-[#8a8a8f] hover:text-white transition-all duration-200 active:scale-95 cursor-pointer"
               >
                 <Plus className={`size-4 transition-transform duration-200 ${showAttachMenu ? 'rotate-45' : ''}`} />
               </button>
@@ -177,7 +177,7 @@ function ChatInput({ onSend, placeholder = "What do you want to build?", generat
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowAttachMenu(false)} />
                   <div className="absolute bottom-full left-0 mb-2 z-50 bg-[#1a1a1e]/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl shadow-black/50 overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-200">
-                    <div className="p-1.5 min-w-[180px]">
+                    <div className="p-1.5 min-w-45">
                       {[
                         { icon: <Paperclip className="size-4" />, label: 'Upload file' },
                         { icon: <Image className="size-4" />, label: 'Add image' },
@@ -235,7 +235,7 @@ function RayBackground() {
     <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none select-none z-0">
       <div className="absolute inset-0 bg-transparent" />
       <div 
-        className="absolute left-1/2 -translate-x-1/2 w-[4000px] h-[1800px] sm:w-[6000px] -top-[900px]"
+        className="absolute left-1/2 -translate-x-1/2 w-1000 h-450 sm:w-1500 -top-225"
         style={{
           background: `radial-gradient(circle at center 800px, rgba(20, 136, 252, 0.4) 0%, rgba(20, 136, 252, 0.15) 14%, rgba(20, 136, 252, 0.08) 18%, rgba(20, 136, 252, 0.03) 22%, transparent 25%)`
         }}
@@ -249,13 +249,13 @@ function AnnouncementBadge({ text, href = "#" }: { text: string; href?: string }
   const content = (
     <>
       <span className="absolute top-0 left-0 right-0 h-1/2 pointer-events-none opacity-70 mix-blend-overlay" style={{ background: 'radial-gradient(ellipse at center top, rgba(255, 255, 255, 0.15) 0%, transparent 70%)' }} />
-      <span className="absolute -top-px left-1/2 -translate-x-1/2 h-[2px] w-[100px] opacity-60" style={{ background: 'linear-gradient(90deg, transparent 0%, rgba(37, 119, 255, 0.8) 20%, rgba(126, 93, 225, 0.8) 50%, rgba(59, 130, 246, 0.8) 80%, transparent 100%)', filter: 'blur(0.5px)' }} />
+      <span className="absolute -top-px left-1/2 -translate-x-1/2 h-0.5 w-25 opacity-60" style={{ background: 'linear-gradient(90deg, transparent 0%, rgba(37, 119, 255, 0.8) 20%, rgba(126, 93, 225, 0.8) 50%, rgba(59, 130, 246, 0.8) 80%, transparent 100%)', filter: 'blur(0.5px)' }} />
       <Bolt className="size-4 relative z-10 text-white" />
       <span className="relative z-10 text-white font-bold">{text}</span>
     </>
   )
 
-  const className = "relative inline-flex items-center gap-2 px-5 py-2 min-h-[40px] rounded-full text-xs overflow-hidden transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+  const className = "relative inline-flex items-center gap-2 px-5 py-2 min-h-10 rounded-full text-xs overflow-hidden transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
   const style = {
     background: 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05))',
     backdropFilter: 'blur(20px) saturate(140%)',
@@ -320,7 +320,7 @@ export function BoltStyleChat({
     <div className="relative flex flex-col items-center justify-center h-full w-full overflow-hidden bg-transparent p-0">
       <RayBackground />
       
-      <div className="relative z-10 flex flex-col items-center justify-center w-full max-w-[700px] mx-auto text-center space-y-6">
+      <div className="relative z-10 flex flex-col items-center justify-center w-full max-w-175 mx-auto text-center space-y-6">
         {/* Announcement badge */}
         <div>
           <AnnouncementBadge text={announcementText} href={announcementHref} />
@@ -330,7 +330,7 @@ export function BoltStyleChat({
         <div className="space-y-2">
           <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">
             {title}{' '}
-            <span className="bg-gradient-to-b from-[#4da5fc] via-[#4da5fc] to-white bg-clip-text text-transparent italic">
+            <span className="bg-linear-to-b from-[#4da5fc] via-[#4da5fc] to-white bg-clip-text text-transparent italic">
               build
             </span>
             {' '}today?
